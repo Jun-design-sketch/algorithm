@@ -1,64 +1,28 @@
 package leet.leet2095;
 
 import java.util.ArrayList;
+import leet.common.*;
 
 public class Main {
-    /**
-     * Definition for singly-linked list.
-     */
-    static public class ListNode {
-        int val;
-        ListNode next;
-        ListNode() {}
-        ListNode(int val) { this.val = val; }
-        ListNode(int val, ListNode next) { this.val = val; this.next = next; }
-    }
-
-    /*
-    * @param ListNodeにしたい値の配列
-    * @return 生成したListNode連鎖の最初
-     */
-    private ListNode makeNode(int[] args) {
-        ListNode last = new ListNode(args[args.length-1]);
-        for(int i = args.length-2; i >= 0; i--) {
-            last = new ListNode(args[i], last);
-        }
-        return last; // head
-    }
-
-    /*
-    * ListNodeのvalを順を追って確認
-    * @param ListNode連鎖の最初
-     */
-    private void showNodes(ListNode head) {
-        StringBuilder sb = new StringBuilder();
-        while(head != null) {
-            sb.append(head.val + " ");
-            head = head.next;
-        }
-        sb.setLength(sb.length()-1);
-        System.out.println(sb.toString());
-    }
-
     public static void main(String[] args) {
         Main m = new Main();
-        m.showNodes(
+        ListNodeUtils.showNodes(
             m.deleteMiddle(
-                m.makeNode(
+                ListNodeUtils.makeNode(
                     new int[] {1,3,4,7,1,2,6}
                 )
             )
         ); // {1,3,4,1,2,6}
-        m.showNodes(
+        ListNodeUtils.showNodes(
             m.deleteMiddle(
-                m.makeNode(
+                ListNodeUtils.makeNode(
                     new int[] {1,2,3,4}
                 )
             )
         ); // {1,2,4}
-        m.showNodes(
+        ListNodeUtils.showNodes(
                 m.deleteMiddle(
-                    m.makeNode(
+                    ListNodeUtils.makeNode(
                         new int[] {2,1}
                     )
                 )
